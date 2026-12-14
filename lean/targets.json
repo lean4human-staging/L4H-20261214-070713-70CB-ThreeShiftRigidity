@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human-staging/L4H-20261214-070713-70CB-ThreeShiftRigidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "fe5bdb0c51a31e57911283606233d7ee07536542190c668c9924affe4e12ef87",
+      "source": {
+        "revision": "216861258ac7193a35beba8f6ae5347e272f91dd",
+        "path": "README.md",
+        "sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf",
+        "authors": [
+          "Codex (Lean4Human staging exercise)"
+        ],
+        "locator": "Section 12, exercise 166",
+        "prior_credit": "An original formulation using elementary addition and the classical common divisor argument for periods. No priority for the general principle is claimed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $f$ map the natural numbers, including zero, to themselves. Suppose that for every natural number $n$ we have $f(n+35)=f(n)+35$, $f(n+55)=f(n)+55$ and $f(n+77)=f(n)+77$. Prove that $f(n)=f(0)+n$ for every natural number $n$.",
+          "title": "Rigidity of natural number maps commuting with three shifts",
+          "value": "Three shifts whose pairs have nontrivial common divisors suffice to determine every value from the value at zero."
+        },
+        "zh": {
+          "statement": "设 $f$ 是自然数集到自身的映射，自然数包括零。对每个自然数 $n$，都有 $f(n+35)=f(n)+35$、$f(n+55)=f(n)+55$ 和 $f(n+77)=f(n)+77$。证明对每个自然数 $n$ 都有 $f(n)=f(0)+n$。",
+          "title": "与三个平移交换的自然数映射的刚性",
+          "value": "任意两个步长都有大于一的公因数，但三个平移关系合在一起就能由零点的值确定整个映射。"
+        }
+      }
+    }
+  }
 }
