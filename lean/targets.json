@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "fe5bdb0c51a31e57911283606233d7ee07536542190c668c9924affe4e12ef87",
-      "source": {
-        "revision": "216861258ac7193a35beba8f6ae5347e272f91dd",
-        "path": "README.md",
-        "sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf",
-        "authors": [
-          "Codex (Lean4Human staging exercise)"
-        ],
-        "locator": "Section 12, exercise 166",
-        "prior_credit": "An original formulation using elementary addition and the classical common divisor argument for periods. No priority for the general principle is claimed."
-      },
       "reading": {
         "en": {
           "statement": "Let $f$ map the natural numbers, including zero, to themselves. Suppose that for every natural number $n$ we have $f(n+35)=f(n)+35$, $f(n+55)=f(n)+55$ and $f(n+77)=f(n)+77$. Prove that $f(n)=f(0)+n$ for every natural number $n$.",
@@ -35,7 +23,43 @@
           "title": "与三个平移交换的自然数映射的刚性",
           "value": "任意两个步长都有大于一的公因数，但三个平移关系合在一起就能由零点的值确定整个映射。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The conditions apply at zero. The conclusion there reduces to adding zero. No predecessor of zero is needed since the shifts only move forward.",
+        "correspondence": {
+          "conclusion": "The final universal quantifier says every f n equals the sum of the initial value f 0 and n, in the order specified.",
+          "correspondence": "The first binder fixes a single map. Each successive implication binds one shift identity with its own universal index, and the final binder states the requested formula.",
+          "definitions": "The natural numbers start at zero. A translation by k is addition of k on the right, as used in each displayed equality.",
+          "hypotheses": "Three separate universally quantified hypotheses impose the equalities for shifts 35, 55 and 77 on the same function f.",
+          "reviewer": "site-review-U1Z0X9hxSsQ2Ryc-bZ6-CM7amqdBIwyMRQcUO83VfI4",
+          "scope": "The exercise requests this forward implication for three specific shifts only. It makes no claim about arbitrary periods, converse implications or priority.",
+          "source_statement": "Let $f$ map the natural numbers, including zero, to themselves. Suppose that for every natural number $n$ we have $f(n+35)=f(n)+35$, $f(n+55)=f(n)+55$ and $f(n+77)=f(n)+77$. Prove that $f(n)=f(0)+n$ for every natural number $n$."
+        },
+        "dependencies": "Only the standard natural numbers, functions, equality, addition, numerals and universal quantification are present in the proposition.",
+        "domains": "The domain and codomain of f are both Nat. Each of the four index binders ranges over all natural numbers, including zero.",
+        "evidence": {
+          "audit_sha256": "3a7279a203016e62ea924260fd6b7c5606377c2c1c29394c12ec766d09bb395c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e77aa080ca422b82e228d7567f1e1722dd3d93a47222b003c656daa609566961"
+        },
+        "nonvacuity": "The identity function and every map adding a fixed natural number satisfy all three translation hypotheses by associativity of addition.",
+        "preparer": "site-publication-216861258ac7193a35beba8f6ae5347e272f91dd",
+        "reviewer": "site-review-U1Z0X9hxSsQ2Ryc-bZ6-CM7amqdBIwyMRQcUO83VfI4",
+        "source_sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf",
+        "target_digest": "fe5bdb0c51a31e57911283606233d7ee07536542190c668c9924affe4e12ef87"
+      },
+      "source": {
+        "authors": [
+          "Codex (Lean4Human staging exercise)"
+        ],
+        "locator": "Section 12, exercise 166",
+        "path": "README.md",
+        "prior_credit": "An original formulation using elementary addition and the classical common divisor argument for periods. No priority for the general principle is claimed.",
+        "revision": "216861258ac7193a35beba8f6ae5347e272f91dd",
+        "sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf"
+      },
+      "state": "ready",
+      "target_digest": "fe5bdb0c51a31e57911283606233d7ee07536542190c668c9924affe4e12ef87"
     }
   }
 }
