@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f$ map the natural numbers, including zero, to themselves. Suppose that for every natural number $n$ we have $f(n+35)=f(n)+35$, $f(n+55)=f(n)+55$ and $f(n+77)=f(n)+77$. Prove that $f(n)=f(0)+n$ for every natural number $n$.",
+      "id": "three-shifts",
+      "lean_fragment": "∀ f : Nat → Nat, (∀ n : Nat, f (n + 35) = f n + 35) → (∀ n : Nat, f (n + 55) = f n + 55) → (∀ n : Nat, f (n + 77) = f n + 77) → ∀ n : Nat, f n = f 0 + n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-216861258ac7193a35beba8f6ae5347e272f91dd",
+  "reading": {
+    "en": {
+      "contribution": "The three shift laws together determine a natural number map from its initial value, without any monotonicity assumption.",
+      "credit": "This exercise uses classical arithmetic of common divisors and periods. The specific formulation was composed with Codex for this collection.",
+      "motivation": "The three step sizes have pairwise common factors. The question asks how much freedom remains when a function respects all three shifts.",
+      "statement": "Let $f$ map the natural numbers, including zero, to themselves. Suppose that for every natural number $n$ we have $f(n+35)=f(n)+35$, $f(n+55)=f(n)+55$ and $f(n+77)=f(n)+77$. Prove that $f(n)=f(0)+n$ for every natural number $n$.",
+      "title": "Rigidity of natural number maps commuting with three shifts"
+    },
+    "zh": {
+      "contribution": "在不假定单调性的前提下，三个平移关系就能由零点的值决定映射在所有自然数处的值。",
+      "credit": "本题运用公因数与周期的经典算术思想，由 Codex 为本组练习编写，未主张一般原理的首创性。",
+      "motivation": "任意两个步长都有公因数。要求映射与三种平移都可交换时，映射还有多少自由度？",
+      "statement": "设 $f$ 是自然数集到自身的映射，自然数包括零。对每个自然数 $n$，都有 $f(n+35)=f(n)+35$、$f(n+55)=f(n)+55$ 和 $f(n+77)=f(n)+77$。证明对每个自然数 $n$ 都有 $f(n)=f(0)+n$。",
+      "title": "与三个平移交换的自然数映射的刚性"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261214-070713-70CB-ThreeShiftRigidity",
+  "review_scope": {
+    "boundary_cases": "The conditions apply at zero. The conclusion there reduces to adding zero. No predecessor of zero is needed since the shifts only move forward.",
+    "correspondence": {
+      "conclusion": "The final universal quantifier says every f n equals the sum of the initial value f 0 and n, in the order specified.",
+      "correspondence": "The first binder fixes a single map. Each successive implication binds one shift identity with its own universal index, and the final binder states the requested formula.",
+      "definitions": "The natural numbers start at zero. A translation by k is addition of k on the right, as used in each displayed equality.",
+      "hypotheses": "Three separate universally quantified hypotheses impose the equalities for shifts 35, 55 and 77 on the same function f.",
+      "reviewer": "site-review-U1Z0X9hxSsQ2Ryc-bZ6-CM7amqdBIwyMRQcUO83VfI4",
+      "scope": "The exercise requests this forward implication for three specific shifts only. It makes no claim about arbitrary periods, converse implications or priority.",
+      "source_statement": "Let $f$ map the natural numbers, including zero, to themselves. Suppose that for every natural number $n$ we have $f(n+35)=f(n)+35$, $f(n+55)=f(n)+55$ and $f(n+77)=f(n)+77$. Prove that $f(n)=f(0)+n$ for every natural number $n$."
+    },
+    "dependencies": "Only the standard natural numbers, functions, equality, addition, numerals and universal quantification are present in the proposition.",
+    "domains": "The domain and codomain of f are both Nat. Each of the four index binders ranges over all natural numbers, including zero.",
+    "nonvacuity": "The identity function and every map adding a fixed natural number satisfy all three translation hypotheses by associativity of addition.",
+    "preparer": "site-publication-216861258ac7193a35beba8f6ae5347e272f91dd",
+    "reviewer": "site-review-U1Z0X9hxSsQ2Ryc-bZ6-CM7amqdBIwyMRQcUO83VfI4",
+    "source_sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf",
+    "target_digest": "fe5bdb0c51a31e57911283606233d7ee07536542190c668c9924affe4e12ef87"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Codex (Lean4Human staging exercise)"
+    ],
+    "locator": "Section 12, exercise 166",
+    "path": "README.md",
+    "prior_credit": "An original formulation using elementary addition and the classical common divisor argument for periods. No priority for the general principle is claimed.",
+    "revision": "216861258ac7193a35beba8f6ae5347e272f91dd",
+    "sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf"
+  },
+  "source_digest": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf",
+  "sources": {
+    "README.md": {
+      "sha256": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ f : Nat → Nat, (∀ n : Nat, f (n + 35) = f n + 35) → (∀ n : Nat, f (n + 55) = f n + 55) → (∀ n : Nat, f (n + 77) = f n + 77) → ∀ n : Nat, f n = f 0 + n\n)\n",
+    "state": "preparing",
+    "target_digest": "fe5bdb0c51a31e57911283606233d7ee07536542190c668c9924affe4e12ef87"
+  },
+  "target_id": "proposition"
+}

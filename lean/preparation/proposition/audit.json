@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the conclusion follows by adding zero. For shifts a greater than b, apply the law for b at n plus their natural difference and cancel b on the right. This never uses a negative index.",
+      "clause": "three-shifts",
+      "conclusion": "The last binder asks for the value at any n to equal the initial value plus n. It preserves the order of the operands and contains no further implication.",
+      "definitions": "Natural numbers include zero. Each occurrence of addition is natural number addition, both in the argument of the map and on its output. The function is total.",
+      "dependencies": "The file imports Mathlib and defines the proposition using only Nat, numerals, addition, equality, functions and logical binders. No helper axiom, unproved lemma or added premise occurs in the target.",
+      "hypotheses": "The implications successively assume that f commutes with addition on the right by 35, 55 and 77. All hold at every index. No monotonicity, injectivity or inverse is assumed.",
+      "nonvacuity": "The identity map meets each premise. More generally every map sending n to c plus n for any natural c works by associativity, so the initial value is unrestricted.",
+      "quantifiers": "One universally quantified function from Nat to Nat is shared by all premises. Each of the three premises and the conclusion has its own universally quantified natural index.",
+      "scope_and_credit": "The exercise is attributed as a formulation using classical arithmetic of periods. Pairwise gcds are 5, 7 and 11, but the common gcd is one. The statement is confined to the specified three translations and claims no general priority.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e77aa080ca422b82e228d7567f1e1722dd3d93a47222b003c656daa609566961",
+  "repository": "lean4human-staging/L4H-20261214-070713-70CB-ThreeShiftRigidity",
+  "reviewer_operation": "site-review-U1Z0X9hxSsQ2Ryc-bZ6-CM7amqdBIwyMRQcUO83VfI4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The single clause covers the entire exercise. I compared both languages with the publication, the two occurrences in the extracted manuscript and the complete Lean file. All give the same domain, the three shifts and the value at every argument. The section number, exercise number and frozen source digest in the manuscript match the assignment. No part requires the converse or a proof of originality.",
+  "source_digest": "de53be3b215487bb0e5a6b8723eafd9f2bb3297d2bbdf59169b49712355c24cf",
+  "target_id": "proposition"
+}
